@@ -130,9 +130,8 @@ export class Scrollbar extends Component<ScrollbarStyleProps> {
   public setValue(value: number, animate: boolean = false) {
     const { value: oldValue } = this.attributes;
     const [min, max] = this.range;
-    this.slider.setValues(this.getValues(clamp(value, min, max)), animate);
-    // 通知触发valueChange
-    // todo 调用 setValue 不触发 valuechange
+    this.attributes.value = clamp(value, min, max);
+    this.slider.setValues(this.getValues(), animate);
     this.onValueChange(oldValue);
   }
 
